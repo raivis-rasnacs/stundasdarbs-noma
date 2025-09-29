@@ -71,7 +71,8 @@ nomatajapoga = ttk.Button(
         vardaievade.get(),
         uzvardaievade.get(),
         pk.get(),
-        telnr.get()
+        telnr.get(),
+        pazinojums
         )
         )
 nomatajapoga.place(x=25, y=426, width=274, height=37)

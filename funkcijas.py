@@ -1,22 +1,17 @@
 nomataji = []
 
-from main_ui import pazinojums
-
-def jauns_nomatajs(v, uzv, pk, telnr):
+def jauns_nomatajs(v, uzv, pk, telnr, pazinojums):
     from main import Nomatajs
 
-    if v != "":
-        if uzv != "":
-            if pk != "":
-                if telnr != "":
-                    nomataji.append(Nomatajs(v, uzv, pk, telnr))
-                else:
-                    pazinojums["text"] = "Ievadi tel. nr.!"
-            else:
-                ...
-        else:
-            ...
+    for teksts in [v, uzv, pk, telnr]:
+        if teksts == "":
+            show_message(pazinojums)
+            break
     else:
-        ...
+        print(1)
+        nomataji.append(Nomatajs(v, uzv, pk, telnr))
     
     print(nomataji)
+
+def show_message(pazinojums):
+    pazinojums["text"] = "Aizpildi visus laukus!"
